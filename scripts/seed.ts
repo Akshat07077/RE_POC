@@ -1,0 +1,351 @@
+import { Pool } from "pg";
+import { drizzle } from "drizzle-orm/node-postgres";
+import { propertiesTable } from "../src/lib/db/schema";
+
+const DATABASE_URL = process.env.DATABASE_URL!;
+if (!DATABASE_URL) throw new Error("DATABASE_URL is not set");
+
+const pool = new Pool({ connectionString: DATABASE_URL });
+const db = drizzle(pool);
+
+const properties = [
+  // ── FEATURED 3 (shown on homepage) ──
+  {
+    title: "Luxury Villa with Private Pool",
+    description:
+      "Stunning 5 BHK villa in the heart of Vaishali Nagar with a private swimming pool, landscaped garden, and premium Italian marble flooring. Perfect for families seeking the finest lifestyle in Jaipur.",
+    price: "28500000",
+    type: "sale",
+    propertyType: "villa",
+    status: "active",
+    bedrooms: 5,
+    bathrooms: 4,
+    area: "4200",
+    location: "Vaishali Nagar, Jaipur",
+    address: "12, Sector 7, Vaishali Nagar",
+    city: "Jaipur",
+    country: "India",
+    amenities: ["Swimming Pool", "Modular Kitchen", "Home Theatre", "Smart Home", "3-Car Garage", "Solar Panels"],
+    imageUrls: [
+      "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&q=80",
+      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80",
+    ],
+    agentName: "Vikram Sharma",
+    agentPhone: "+91 93141 67927",
+    agentEmail: "vikram@manglamjaipur.in",
+    featured: true,
+    possessionStatus: "ready_to_move",
+    facing: "East",
+    vastuCompliant: true,
+    nearbyMetro: "Vaishali Nagar Bus Rapid Transit",
+    nearbySchool: "Delhi Public School, Jaipur",
+    nearbyHospital: "Fortis Escorts Hospital, Jaipur",
+  },
+  {
+    title: "Modern 2 BHK Flat for Rent",
+    description:
+      "Beautifully furnished 2 BHK apartment in a premium gated society in Malviya Nagar. Floor-to-ceiling windows, modular kitchen, and 24/7 security. Ideal for working professionals and small families.",
+    price: "22000",
+    type: "rent",
+    propertyType: "apartment",
+    status: "active",
+    bedrooms: 2,
+    bathrooms: 2,
+    area: "1100",
+    location: "Malviya Nagar, Jaipur",
+    address: "Flat 8B, Shalimar Township, Malviya Nagar",
+    city: "Jaipur",
+    country: "India",
+    amenities: ["Gym", "24/7 Security", "Power Backup", "Covered Parking", "Club House"],
+    imageUrls: [
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80",
+      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&q=80",
+    ],
+    agentName: "Anita Rathore",
+    agentPhone: "+91 93141 67927",
+    agentEmail: "anita@manglamjaipur.in",
+    featured: true,
+    possessionStatus: "ready_to_move",
+    facing: "North",
+    vastuCompliant: true,
+    nearbyMetro: "Malviya Nagar Bus Stop",
+    nearbySchool: "Maharaja Sawai Man Singh Vidyalaya",
+    nearbyHospital: "SMS Hospital, Jaipur",
+  },
+  {
+    title: "Premium 4 BHK Row House",
+    description:
+      "Elegant row house in the prestigious Nirman Nagar area. Spacious rooms, private terrace, and a beautifully designed interior. Close to Gautam Marg and top schools.",
+    price: "12500000",
+    type: "sale",
+    propertyType: "row_house",
+    status: "active",
+    bedrooms: 4,
+    bathrooms: 3,
+    area: "2800",
+    location: "Nirman Nagar, Jaipur",
+    address: "Plot 22, Ranisati Nagar, Nirman Nagar",
+    city: "Jaipur",
+    country: "India",
+    amenities: ["Private Terrace", "Modular Kitchen", "Vastu Compliant", "Covered Parking", "Garden"],
+    imageUrls: [
+      "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&q=80",
+      "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80",
+    ],
+    agentName: "Suresh Singhania",
+    agentPhone: "+91 93141 67927",
+    agentEmail: "suresh@manglamjaipur.in",
+    featured: true,
+    possessionStatus: "ready_to_move",
+    facing: "North-East",
+    vastuCompliant: true,
+    nearbyMetro: "Nirman Nagar BRTS",
+    nearbySchool: "St. Xavier's School, Jaipur",
+    nearbyHospital: "Narayana Multispeciality Hospital",
+  },
+
+  // ── ADDITIONAL JAIPUR PROPERTIES ──
+  {
+    title: "3 BHK Penthouse with City View",
+    description:
+      "Exclusive top-floor penthouse on Tonk Road with panoramic views of Jaipur city. Private terrace, premium fittings, and a dedicated servant quarter. A rare find in the heart of the Pink City.",
+    price: "18500000",
+    type: "sale",
+    propertyType: "penthouse",
+    status: "active",
+    bedrooms: 3,
+    bathrooms: 3,
+    area: "3200",
+    location: "Tonk Road, Jaipur",
+    address: "Penthouse, Prestige Tower, Tonk Road",
+    city: "Jaipur",
+    country: "India",
+    amenities: ["Private Terrace", "Infinity Pool", "Private Elevator", "Smart Home", "Servant Quarter", "2-Car Parking"],
+    imageUrls: [
+      "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&q=80",
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&q=80",
+    ],
+    agentName: "Vikram Sharma",
+    agentPhone: "+91 93141 67927",
+    agentEmail: "vikram@manglamjaipur.in",
+    featured: false,
+    possessionStatus: "ready_to_move",
+    facing: "West",
+    vastuCompliant: false,
+    nearbyMetro: "Tonk Road Bus Stop",
+    nearbySchool: "Seedling Modern High School",
+    nearbyHospital: "Eternal Hospital, Jaipur",
+  },
+  {
+    title: "Affordable 1 BHK Studio Flat",
+    description:
+      "Compact and well-designed 1 BHK studio apartment in Mansarovar. Ideal for bachelors and young professionals. Fully furnished with all modern amenities and excellent connectivity.",
+    price: "10000",
+    type: "rent",
+    propertyType: "apartment",
+    status: "active",
+    bedrooms: 1,
+    bathrooms: 1,
+    area: "650",
+    location: "Mansarovar, Jaipur",
+    address: "Flat 3A, Shree Residency, Mansarovar",
+    city: "Jaipur",
+    country: "India",
+    amenities: ["Fully Furnished", "WiFi Ready", "Power Backup", "CCTV Security", "Lift"],
+    imageUrls: [
+      "https://images.unsplash.com/photo-1536376072261-38c75010e6c9?w=800&q=80",
+      "https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800&q=80",
+    ],
+    agentName: "Anita Rathore",
+    agentPhone: "+91 93141 67927",
+    agentEmail: "anita@manglamjaipur.in",
+    featured: false,
+    possessionStatus: "ready_to_move",
+    facing: "South",
+    vastuCompliant: true,
+    nearbyMetro: "Mansarovar Metro Station",
+    nearbySchool: "Kendriya Vidyalaya, Mansarovar",
+    nearbyHospital: "Apex Hospital, Mansarovar",
+  },
+  {
+    title: "Spacious 3 BHK Builder Floor",
+    description:
+      "Independent builder floor in the sought-after Jagatpura area. Separate entrance, large balconies, and a private terrace. Excellent for families wanting privacy with community living.",
+    price: "7500000",
+    type: "sale",
+    propertyType: "builder_floor",
+    status: "active",
+    bedrooms: 3,
+    bathrooms: 2,
+    area: "1800",
+    location: "Jagatpura, Jaipur",
+    address: "Plot 45, Shivam Nagar, Jagatpura",
+    city: "Jaipur",
+    country: "India",
+    amenities: ["Private Entrance", "Large Balcony", "Terrace", "Parking", "Vastu Compliant"],
+    imageUrls: [
+      "https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=800&q=80",
+      "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?w=800&q=80",
+    ],
+    agentName: "Suresh Singhania",
+    agentPhone: "+91 93141 67927",
+    agentEmail: "suresh@manglamjaipur.in",
+    featured: false,
+    possessionStatus: "ready_to_move",
+    facing: "East",
+    vastuCompliant: true,
+    nearbyMetro: "Jagatpura Bus Stop",
+    nearbySchool: "Podar International School, Jaipur",
+    nearbyHospital: "Manipal Hospital, Jaipur",
+  },
+  {
+    title: "New Launch: 2 BHK in Gated Township",
+    description:
+      "Brand new 2 BHK apartments in a fully integrated township near Ajmer Road. World-class amenities including clubhouse, swimming pool, and landscaped gardens. Pre-launch prices available.",
+    price: "4800000",
+    type: "sale",
+    propertyType: "apartment",
+    status: "active",
+    bedrooms: 2,
+    bathrooms: 2,
+    area: "1050",
+    location: "Ajmer Road, Jaipur",
+    address: "Manglam City, Ajmer Road, Jaipur",
+    city: "Jaipur",
+    country: "India",
+    amenities: ["Clubhouse", "Swimming Pool", "Jogging Track", "Kids Play Area", "24/7 Security", "Rainwater Harvesting"],
+    imageUrls: [
+      "https://images.unsplash.com/photo-1486325212027-8081e485255e?w=800&q=80",
+      "https://images.unsplash.com/photo-1460317442991-0ec209397118?w=800&q=80",
+    ],
+    agentName: "Vikram Sharma",
+    agentPhone: "+91 93141 67927",
+    agentEmail: "vikram@manglamjaipur.in",
+    featured: false,
+    possessionStatus: "new_launch",
+    facing: "North",
+    vastuCompliant: true,
+    nearbyMetro: "Ajmer Road BRTS",
+    nearbySchool: "Ryan International School, Jaipur",
+    nearbyHospital: "Santokba Durlabhji Memorial Hospital",
+  },
+  {
+    title: "Commercial Shop in Prime Location",
+    description:
+      "Ground floor commercial space in the bustling MI Road area. High footfall, excellent visibility, and ideal for retail, showroom, or office use. Immediate possession available.",
+    price: "9500000",
+    type: "sale",
+    propertyType: "commercial",
+    status: "active",
+    bedrooms: 0,
+    bathrooms: 1,
+    area: "800",
+    location: "MI Road, Jaipur",
+    address: "Shop No. 12, Gaurav Tower, MI Road",
+    city: "Jaipur",
+    country: "India",
+    amenities: ["Ground Floor", "High Footfall Area", "Parking Available", "Power Backup", "CCTV"],
+    imageUrls: [
+      "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
+      "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&q=80",
+    ],
+    agentName: "Suresh Singhania",
+    agentPhone: "+91 93141 67927",
+    agentEmail: "suresh@manglamjaipur.in",
+    featured: false,
+    possessionStatus: "ready_to_move",
+    facing: "South",
+    vastuCompliant: false,
+    nearbyMetro: "MI Road Bus Stop",
+    nearbySchool: "N/A",
+    nearbyHospital: "Sawai Man Singh Hospital",
+  },
+  {
+    title: "Farmhouse with 1 Acre Land",
+    description:
+      "Sprawling farmhouse on 1 acre of lush land on the outskirts of Jaipur near Amer Road. Perfect weekend getaway or investment property. Includes a 4 BHK bungalow, fruit orchard, and open lawn.",
+    price: "35000000",
+    type: "sale",
+    propertyType: "farmhouse",
+    status: "active",
+    bedrooms: 4,
+    bathrooms: 3,
+    area: "5000",
+    location: "Amer Road, Jaipur",
+    address: "Survey No. 112, Amer Road, Near Jaipur",
+    city: "Jaipur",
+    country: "India",
+    amenities: ["1 Acre Land", "Fruit Orchard", "Open Lawn", "Borewell", "Caretaker Quarter", "Boundary Wall"],
+    imageUrls: [
+      "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&q=80",
+      "https://images.unsplash.com/photo-1416331108676-a22ccb276e35?w=800&q=80",
+    ],
+    agentName: "Anita Rathore",
+    agentPhone: "+91 93141 67927",
+    agentEmail: "anita@manglamjaipur.in",
+    featured: false,
+    possessionStatus: "ready_to_move",
+    facing: "East",
+    vastuCompliant: true,
+    nearbyMetro: "Amer Bus Stand",
+    nearbySchool: "Amer Fort School",
+    nearbyHospital: "Amer Road Hospital",
+  },
+];
+
+async function seed() {
+  console.log("🌱 Seeding database with Jaipur properties...");
+
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS properties (
+      id SERIAL PRIMARY KEY,
+      title TEXT NOT NULL,
+      description TEXT,
+      price NUMERIC(12, 2) NOT NULL,
+      type TEXT NOT NULL DEFAULT 'sale',
+      property_type TEXT NOT NULL DEFAULT 'apartment',
+      status TEXT NOT NULL DEFAULT 'active',
+      bedrooms INTEGER NOT NULL DEFAULT 0,
+      bathrooms INTEGER NOT NULL DEFAULT 0,
+      area NUMERIC(10, 2) NOT NULL DEFAULT 0,
+      location TEXT NOT NULL,
+      address TEXT,
+      city TEXT,
+      country TEXT,
+      latitude NUMERIC(10, 7),
+      longitude NUMERIC(10, 7),
+      amenities JSONB DEFAULT '[]',
+      image_urls JSONB DEFAULT '[]',
+      agent_name TEXT,
+      agent_phone TEXT,
+      agent_email TEXT,
+      featured BOOLEAN NOT NULL DEFAULT false,
+      possession_status TEXT DEFAULT 'ready_to_move',
+      possession_date TIMESTAMP,
+      facing TEXT,
+      vastu_compliant BOOLEAN NOT NULL DEFAULT false,
+      nearby_metro TEXT,
+      nearby_school TEXT,
+      nearby_hospital TEXT,
+      created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMP NOT NULL DEFAULT NOW()
+    )
+  `);
+  console.log("✅ Table ready");
+
+  await db.delete(propertiesTable);
+  console.log("🗑️  Cleared existing properties");
+
+  for (const property of properties) {
+    await db.insert(propertiesTable).values(property as never);
+    console.log(`✅ Inserted: ${property.title}`);
+  }
+
+  console.log(`\n🎉 Done! Seeded ${properties.length} Jaipur properties.`);
+  await pool.end();
+}
+
+seed().catch((err) => {
+  console.error("Seed failed:", err);
+  process.exit(1);
+});
